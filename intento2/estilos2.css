@@ -1,0 +1,114 @@
+/* ===== Cenit · estilos3.css =====
+   Paleta tomada de la app: fondo azul marino, tarjetas azul oscuro,
+   botón azul claro, acento menta y aviso ámbar. */
+:root{
+  --fondo:#001427; --tarjeta:#061c33; --borde:#16314f;
+  --azul:#a7c8fe; --marino:#00265f; --menta:#4fd8a3; --ambar:#ffc06a;
+  --texto:#eaf1fb; --suave:#a9b8cc;
+  --radio:20px; --ancho:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--fondo);color:var(--texto);
+  font:1.0625rem/1.7 "Atkinson Hyperlegible","Segoe UI",Roboto,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--azul)}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px;border-radius:6px}
+.contenedor{width:min(var(--ancho),100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{line-height:1.2;margin:0 0 .6em}
+h1{font-size:clamp(2rem,5vw,3.4rem)}
+h2{font-size:clamp(1.5rem,3vw,2rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:68ch}
+
+/* Botones */
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;
+  text-decoration:none;background:var(--azul);color:var(--marino);border:2px solid var(--azul)}
+.btn:hover{background:#c4dbff}
+.btn-sec{background:transparent;color:var(--azul)}
+.btn-sec:hover{background:rgba(167,200,254,.12)}
+
+/* Barra superior */
+.barra{position:sticky;top:0;z-index:50;background:rgba(0,20,39,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.barra .contenedor{display:flex;align-items:center;gap:1.5rem;padding-block:.7rem}
+.marca{display:flex;align-items:center;gap:.7rem;color:var(--texto);
+  text-decoration:none;font-weight:700;font-size:1.3rem;margin-right:auto}
+.marca img{width:46px;height:46px;border-radius:12px}
+.barra nav{display:flex;gap:1.6rem}
+.barra nav a{color:var(--texto);text-decoration:none;font-weight:700;padding:.3rem 0;
+  border-bottom:3px solid transparent}
+.barra nav a:hover{border-color:var(--menta)}
+
+/* Hero */
+.hero{padding:clamp(2.5rem,7vw,5.5rem) 0}
+.hero .contenedor{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero .lema{font-size:1.2rem;color:var(--suave)}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.moviles{position:relative;height:520px}
+.movil{position:absolute;width:min(250px,48vw);border:8px solid #0a2440;border-radius:34px;
+  overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#000}
+.movil img{width:100%}
+.movil.uno{left:2%;top:44px;transform:rotate(-5deg)}
+.movil.dos{right:2%;top:0;transform:rotate(4deg)}
+
+/* Artículo + panel lateral (como UNIR / AMD) */
+.pagina{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:3rem;padding-bottom:4rem}
+.articulo section{padding:2.2rem 0;border-top:1px solid var(--borde)}
+.aviso{background:#222421;border-left:5px solid var(--ambar);border-radius:12px;
+  padding:1rem 1.3rem;margin-top:1.2rem}
+.aviso strong{color:var(--ambar)}
+.lateral{position:sticky;top:96px;align-self:start;display:grid;gap:1.2rem}
+.panel{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);padding:1.5rem}
+.panel h3{margin-bottom:.8rem}
+.qr{aspect-ratio:1;border:2px dashed var(--borde);border-radius:14px;display:grid;
+  place-items:center;text-align:center;color:var(--suave);padding:1rem;margin-bottom:1rem}
+.panel .btn{width:100%;text-align:center}
+.indice{list-style:none;margin:0;padding:0}
+.indice a{display:block;padding:.45rem 0;color:var(--texto);text-decoration:none}
+.indice a:hover{color:var(--menta)}
+
+/* Funciones de la app */
+.funciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:1.4rem}
+.funcion{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);padding:1.3rem}
+.funcion h3{color:var(--menta);margin-bottom:.4rem}
+.funcion p{margin:0;color:var(--suave);font-size:.98rem}
+
+/* Progreso: línea de tiempo (sí es una secuencia) */
+.tiempo{list-style:none;margin:1.4rem 0 0;padding:0 0 0 1.6rem;border-left:3px solid var(--borde);
+  display:grid;gap:2rem}
+.tiempo li{position:relative}
+.tiempo li::before{content:"";position:absolute;left:calc(-1.6rem - 9px);top:.45rem;width:15px;height:15px;
+  border-radius:50%;background:var(--menta);border:3px solid var(--fondo)}
+.tiempo figure{margin:.8rem 0 0;max-width:560px}
+.tiempo img{border-radius:14px;border:1px solid var(--borde)}
+.tiempo figcaption{color:var(--suave);font-size:.95rem;margin-top:.5rem}
+.logos{display:flex;gap:1rem;align-items:center;margin-top:.8rem}
+.logos img{width:110px;height:110px;object-fit:contain;border-radius:18px;background:#fff;padding:6px}
+.logos img+img{padding:0;background:none}
+
+/* Pie */
+.pie{background:#000d1a;border-top:1px solid var(--borde);padding:2rem 0;color:var(--suave);font-size:.95rem}
+.pie p{margin:.3rem 0;max-width:none}
+
+/* Responsivo */
+@media (max-width:900px){
+  .hero .contenedor,.pagina{grid-template-columns:1fr}
+  .lateral{position:static}
+  .moviles{height:440px;max-width:420px;margin-inline:auto;width:100%}
+  .barra nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Añadidos: resultados, tecnologías y fuentes ===== */
+.resultados{margin:1.4rem 0 0;display:grid;gap:0}
+.resultados div{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:baseline;
+  padding:.8rem 0;border-bottom:1px solid var(--borde)}
+.resultados dt{font-weight:700;font-size:1.35rem;color:var(--menta)}
+.resultados dd{margin:0}
+.nota{color:var(--suave);font-size:.95rem;margin-top:1rem}
+.etiquetas{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0;padding:0}
+.etiquetas li{background:var(--tarjeta);border:1px solid var(--borde);border-radius:999px;padding:.35rem 1rem;font-size:.95rem}
+.fuentes{color:var(--suave);font-size:.95rem;padding-left:1.2rem}
+.tiempo .fecha{color:var(--menta);font-weight:700;margin:0 0 .2rem}
+.galeria2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:640px}
